@@ -93,3 +93,35 @@ FAISS предпочтительнее для первого прототипа 
 ```bash
 node replaceWords.js
 ```
+
+# Задание 3
+
+- Модель: intfloat/multilingual-e5-base
+- Размер эмбеддингов: 384 измерения
+- Векторная БД: FAISS
+- Кол-во чанков: 966
+- Временя генерации: 20сек.
+
+Для настройки окружения необходимо выполнить следующую команду:
+```bash
+cd app
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Для генерации индекса необходимо запустить скрипт из папки `./app`:
+
+```bash
+python build_index.py
+```
+
+Для поиска по индексу необходимо запустить скрипт из папки `./app`:
+
+```bash
+python search.py
+```
+
+Пример:
+
+![1.png](screenshots/1.png)
