@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama
+    hostname: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - rag_net
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "
+      ollama serve &
+      sleep 5 &&
+      ollama pull mistral &&
+      tail -f /dev/null
+      "
+
+  rag_bot:
+    build: .
+    hostname: rag-bot
+    networks:
+      - rag_net
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - ./faiss_index:/app/faiss_index
+      - ./knowledge_base:/app/knowledge_base
+
+networks:
+  rag_net:
+    driver: bridge
+    name: rag_network
+
+volumes:
+  ollama_data:
