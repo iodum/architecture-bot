@@ -125,3 +125,25 @@ python search.py
 Пример:
 
 ![1.png](screenshots/1.png)
+
+
+# Задание 4
+
+Чтобы запустить RAG-bot необходимо выполнить следующие команды из папки `./app`:
+```bash
+docker-compose build
+```
+```bash
+docker-compose run --rm ollama
+```
+```bash
+docker-compose run --rm rag_bot
+```
+
+Пример успешного поиска:
+
+![2.png](screenshots/2.png)
+
+Пример неудачного поиска:
+
+![3.png](screenshots/3.png)
